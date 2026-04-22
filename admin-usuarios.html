@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar Usuários | Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h2>Corp<span>System</span></h2>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4 id="adminName">Administrador</h4>
+                        <p>Admin Master</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-usuarios.html" class="nav-link active">
+                    <i class="fas fa-users"></i>
+                    <span>Usuários</span>
+                    <span class="badge">48</span>
+                </a>
+                <a href="admin-projetos.html" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projetos</span>
+                </a>
+                <a href="admin-tarefas.html" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tarefas</span>
+                </a>
+                <a href="admin-documentos.html" class="nav-link">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Documentos</span>
+                </a>
+                <a href="admin-relatorios.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="admin-financeiro.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="admin-configuracoes.html" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="admin-logs.html" class="nav-link">
+                    <i class="fas fa-history"></i>
+                    <span>Logs</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Gerenciar Usuários</h1>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchUserInput" placeholder="Pesquisar usuários...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="date-time" id="currentDateTime"></div>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <div class="page-header">
+                    <h2><i class="fas fa-users"></i> Usuários do Sistema</h2>
+                    <button class="btn-primary" id="addUserBtn"><i class="fas fa-plus"></i> Novo Usuário</button>
+                </div>
+                
+                <div class="stats-cards" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <i class="fas fa-user-check"></i>
+                        <div class="stat-info">
+                            <h3>Ativos</h3>
+                            <p class="stat-number">42</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-slash"></i>
+                        <div class="stat-info">
+                            <h3>Inativos</h3>
+                            <p class="stat-number">6</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-plus"></i>
+                        <div class="stat-info">
+                            <h3>Novos (mês)</h3>
+                            <p class="stat-number">8</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="stat-info">
+                            <h3>Crescimento</h3>
+                            <p class="stat-number">+12%</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="users-filters">
+                    <select id="filterProfile">
+                        <option value="all">Todos os perfis</option>
+                        <option value="user">Usuários</option>
+                        <option value="admin">Administradores</option>
+                    </select>
+                    <select id="filterStatus">
+                        <option value="all">Todos os status</option>
+                        <option value="active">Ativos</option>
+                        <option value="inactive">Inativos</option>
+                    </select>
+                </div>
+
+                <div class="users-table-container">
+                    <table class="users-table">
+                        <thead>
+                            <tr><th>ID</th><th>Nome</th><th>Email</th><th>Perfil</th><th>Departamento</th><th>Cargo</th><th>Status</th><th>Último Acesso</th><th>Ações</th></tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <tr><td>1</td><td>João Silva</td><td>joao@empresa.com</td><td><span class="badge-user">Usuário</span></td><td>TI</td><td>Desenvolvedor</td><td><span class="status active">Ativo</span></td><td>Hoje, 10:30</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>2</td><td>Maria Santos</td><td>maria@empresa.com</td><td><span class="badge-admin">Admin</span></td><td>RH</td><td>Gerente</td><td><span class="status active">Ativo</span></td><td>Hoje, 09:15</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>3</td><td>Pedro Oliveira</td><td>pedro@empresa.com</td><td><span class="badge-user">Usuário</span></td><td>Financeiro</td><td>Analista</td><td><span class="status active">Ativo</span></td><td>Ontem, 16:45</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>4</td><td>Ana Costa</td><td>ana@empresa.com</td><td><span class="badge-user">Usuário</span></td><td>Marketing</td><td>Coordenadora</td><td><span class="status active">Ativo</span></td><td>Ontem, 14:20</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>5</td><td>Lucas Ferreira</td><td>lucas@empresa.com</td><td><span class="badge-user">Usuário</span></td><td>Vendas</td><td>Vendedor</td><td><span class="status inactive">Inativo</span></td><td>05/11/2024</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>6</td><td>Fernanda Lima</td><td>fernanda@empresa.com</td><td><span class="badge-user">Usuário</span></td><td>TI</td><td>DevOps</td><td><span class="status active">Ativo</span></td><td>Hoje, 11:00</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>7</td><td>Ricardo Alves</td><td>ricardo@empresa.com</td><td><span class="badge-admin">Admin</span></td><td>TI</td><td>Coordenador</td><td><span class="status active">Ativo</span></td><td>Hoje, 08:30</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                            <tr><td>8</td><td>Patrícia Souza</td><td>patricia@empresa.com</td><td><span class="badge-user">Usuário</span></td><td>Comercial</td><td>Gerente</td><td><span class="status active">Ativo</span></td><td>Ontem, 17:30</td><td class="action-buttons"><button><i class="fas fa-edit"></i></button><button><i class="fas fa-trash"></i></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+    <script>
+        document.getElementById('addUserBtn').addEventListener('click', () => {
+            alert('Abrir formulário de cadastro de usuário');
+        });
+        
+        document.getElementById('filterProfile').addEventListener('change', (e) => {
+            alert(`Filtrar por perfil: ${e.target.value}`);
+        });
+        
+        document.getElementById('filterStatus').addEventListener('change', (e) => {
+            alert(`Filtrar por status: ${e.target.value}`);
+        });
+        
+        document.getElementById('searchUserInput').addEventListener('input', (e) => {
+            console.log('Buscando:', e.target.value);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Sistema Corporativo</title>
+    <link rel="stylesheet" href="login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-container">
+            <div class="login-card-full">
+                <div class="brand-header">
+                    <div class="logo">
+                        <i class="fas fa-building"></i>
+                        <h1>Corp<span>System</span></h1>
+                    </div>
+                    <p class="brand-tagline">Soluções Empresariais Integradas</p>
+                </div>
+
+                <div class="login-header">
+                    <h2>Acesso ao Sistema</h2>
+                    <p>Selecione seu perfil e faça login</p>
+                </div>
+
+                <div class="profile-selector">
+                    <div class="profile-option" data-profile="user">
+                        <div class="profile-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h4>Usuário</h4>
+                        <p>Acesso padrão</p>
+                    </div>
+                    <div class="profile-option" data-profile="admin">
+                        <div class="profile-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h4>Administrador</h4>
+                        <p>Acesso total</p>
+                    </div>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" placeholder="E-mail corporativo" required autocomplete="off">
+                    </div>
+
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Senha" required>
+                        <i class="fas fa-eye toggle-password"></i>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe"> Lembrar acesso
+                        </label>
+                        <a href="#" class="forgot-password" id="forgotPassword">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn" id="loginBtn">
+                        <span>Entrar no Sistema</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+
+                    <div class="register-link">
+                        <p>Não tem conta? <a href="#" id="showRegister">Cadastre-se</a></p>
+                    </div>
+                </form>
+
+                <form id="registerForm" style="display: none;">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="regName" placeholder="Nome completo" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="regEmail" placeholder="E-mail" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="Senha" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="regConfirmPassword" placeholder="Confirmar senha" required>
+                    </div>
+                    <div class="profile-selector-small">
+                        <p>Tipo de conta:</p>
+                        <div class="radio-group">
+                            <label>
+                                <input type="radio" name="regProfile" value="user" checked> Usuário
+                            </label>
+                            <label>
+                                <input type="radio" name="regProfile" value="admin"> Administrador
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="login-btn">
+                        <span>Criar Conta</span>
+                        <i class="fas fa-user-plus"></i>
+                    </button>
+                    <div class="register-link">
+                        <p>Já tem conta? <a href="#" id="showLogin">Faça login</a></p>
+                    </div>
+                </form>
+
+                <div class="demo-credentials">
+                    <p><i class="fas fa-info-circle"></i> Credenciais de demonstração:</p>
+                    <div class="demo-list">
+                        <span><strong>Usuário:</strong> user@empresa.com / user123</span>
+                        <span><strong>Admin:</strong> admin@empresa.com / admin123</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

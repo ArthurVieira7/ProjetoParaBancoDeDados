@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios | Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h2>Corp<span>System</span></h2>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4 id="adminName">Administrador</h4>
+                        <p>Admin Master</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-usuarios.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Usuários</span>
+                    <span class="badge">48</span>
+                </a>
+                <a href="admin-projetos.html" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projetos</span>
+                </a>
+                <a href="admin-tarefas.html" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tarefas</span>
+                </a>
+                <a href="admin-documentos.html" class="nav-link">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Documentos</span>
+                </a>
+                <a href="admin-relatorios.html" class="nav-link active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="admin-financeiro.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="admin-configuracoes.html" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="admin-logs.html" class="nav-link">
+                    <i class="fas fa-history"></i>
+                    <span>Logs</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Relatórios Gerenciais</h1>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Pesquisar relatórios...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="date-time" id="currentDateTime"></div>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <div class="stats-cards" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar"></i>
+                        <div class="stat-info">
+                            <h3>Relatórios Gerados</h3>
+                            <p class="stat-number">28</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-download"></i>
+                        <div class="stat-info">
+                            <h3>Downloads</h3>
+                            <p class="stat-number">156</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Evolução de Usuários</h3>
+                        <canvas id="usersEvolutionChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Projetos por Status</h3>
+                        <canvas id="projectsStatusChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="reports-container">
+                    <div class="report-card">
+                        <i class="fas fa-file-pdf"></i>
+                        <h4>Relatório Mensal</h4>
+                        <p>Dados completos do mês de Novembro</p>
+                        <p>Gerado em: 01/12/2024</p>
+                        <button class="btn-download">Gerar PDF</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-file-excel"></i>
+                        <h4>Planilha de Usuários</h4>
+                        <p>Exportar dados completos dos usuários</p>
+                        <p>Última exportação: 25/11/2024</p>
+                        <button class="btn-download">Exportar Excel</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h4>Dashboard Executivo</h4>
+                        <p>Visualização completa de KPIs</p>
+                        <p>Atualizado diariamente</p>
+                        <button class="btn-download">Visualizar</button>
+                    </div>
+                    <div class="report-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <h4>Relatório de Projetos</h4>
+                        <p>Status e progresso de todos os projetos</p>
+                        <button class="btn-download">Gerar</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+    <script>
+        new Chart(document.getElementById('usersEvolutionChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'],
+                datasets: [{ label: 'Usuários', data: [12, 19, 15, 17, 22, 24, 28, 32, 38, 42, 48], borderColor: '#d4af37', backgroundColor: 'rgba(212, 175, 55, 0.1)', tension: 0.4 }]
+            },
+            options: { responsive: true, plugins: { legend: { labels: { color: '#e0e0e0' } } }, scales: { y: { ticks: { color: '#e0e0e0' }, grid: { color: '#3d3d3d' } }, x: { ticks: { color: '#e0e0e0' }, grid: { color: '#3d3d3d' } } } }
+        });
+        
+        new Chart(document.getElementById('projectsStatusChart').getContext('2d'), {
+            type: 'doughnut',
+            data: { labels: ['Concluídos', 'Em andamento', 'Planejados'], datasets: [{ data: [23, 15, 4], backgroundColor: ['#27ae60', '#d4af37', '#3498db'] }] },
+            options: { responsive: true, plugins: { legend: { labels: { color: '#e0e0e0' } } } }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meus Equipamentos | Sistema Corporativo</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h2>Corp<span>System</span></h2>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4 id="userName">Usuário</h4>
+                        <p>Usuário Comum</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="user-dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="user-projetos.html" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Meus Projetos</span>
+                </a>
+                <a href="user-tarefas.html" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Minhas Tarefas</span>
+                </a>
+                <a href="user-documentos.html" class="nav-link">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Meus Documentos</span>
+                </a>
+                <a href="user-mensagens.html" class="nav-link">
+                    <i class="fas fa-envelope"></i>
+                    <span>Minhas Mensagens</span>
+                    <span class="badge">3</span>
+                </a>
+                <a href="user-perfil.html" class="nav-link">
+                    <i class="fas fa-user-circle"></i>
+                    <span>Meu Perfil</span>
+                </a>
+                <a href="user-horarios.html" class="nav-link">
+                    <i class="fas fa-clock"></i>
+                    <span>Meus Horários</span>
+                </a>
+                <a href="user-beneficios.html" class="nav-link">
+                    <i class="fas fa-gift"></i>
+                    <span>Meus Benefícios</span>
+                </a>
+                <a href="user-equipamentos.html" class="nav-link active">
+                    <i class="fas fa-laptop"></i>
+                    <span>Meus Equipamentos</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Meus Equipamentos</h1>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Pesquisar...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="date-time" id="currentDateTime"></div>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <div class="stats-cards" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <i class="fas fa-laptop"></i>
+                        <div class="stat-info">
+                            <h3>Equipamentos</h3>
+                            <p class="stat-number">4</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3>Em uso</h3>
+                            <p class="stat-number">4</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <h3>Manutenção</h3>
+                            <p class="stat-number">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="equipment-list">
+                    <div class="message-item">
+                        <div class="message-avatar"><i class="fas fa-laptop"></i></div>
+                        <div class="message-content">
+                            <h4>Notebook Dell Latitude 5420</h4>
+                            <p>Número de Série: BR-9823-ADF2</p>
+                            <p>Processador: Intel i7-1165G7</p>
+                            <p>Memória: 16GB RAM | SSD: 512GB</p>
+                            <p>Data de Atribuição: 10/01/2024</p>
+                            <p>Garantia: Até 10/01/2026</p>
+                        </div>
+                        <span class="badge-admin">Em uso</span>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-avatar"><i class="fas fa-mouse"></i></div>
+                        <div class="message-content">
+                            <h4>Mouse Logitech MX Master 3</h4>
+                            <p>Número de Série: MOU-7841-KLJ9</p>
+                            <p>Tipo: Sem fio / Bluetooth</p>
+                            <p>Data de Atribuição: 15/01/2024</p>
+                        </div>
+                        <span class="badge-admin">Em uso</span>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-avatar"><i class="fas fa-keyboard"></i></div>
+                        <div class="message-content">
+                            <h4>Teclado Mecânico Logitech G413</h4>
+                            <p>Número de Série: KEY-5523-PLM8</p>
+                            <p>Tipo: Mecânico / USB</p>
+                            <p>Data de Atribuição: 15/01/2024</p>
+                        </div>
+                        <span class="badge-admin">Em uso</span>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-avatar"><i class="fas fa-tv"></i></div>
+                        <div class="message-content">
+                            <h4>Monitor LG 27" UltraWide</h4>
+                            <p>Número de Série: MON-2287-XCV4</p>
+                            <p>Resolução: 2560x1440 | 75Hz</p>
+                            <p>Data de Atribuição: 20/01/2024</p>
+                        </div>
+                        <span class="badge-admin">Em uso</span>
+                    </div>
+                </div>
+
+                <div class="page-header" style="margin-top: 30px;">
+                    <h3><i class="fas fa-clipboard-list"></i> Solicitações de Equipamentos</h3>
+                    <button class="btn-primary" id="requestEquipmentBtn"><i class="fas fa-plus"></i> Solicitar Equipamento</button>
+                </div>
+                
+                <div class="equipment-list">
+                    <div class="message-item">
+                        <div class="message-avatar"><i class="fas fa-headphones"></i></div>
+                        <div class="message-content">
+                            <h4>Headset Sony WH-1000XM4</h4>
+                            <p>Status: Aguardando aprovação</p>
+                            <p>Solicitado em: 20/11/2024</p>
+                        </div>
+                        <span class="status active">Pendente</span>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-avatar"><i class="fas fa-webcam"></i></div>
+                        <div class="message-content">
+                            <h4>Webcam Logitech C920</h4>
+                            <p>Status: Aprovado - Aguardando entrega</p>
+                            <p>Solicitado em: 15/11/2024</p>
+                        </div>
+                        <span class="status active">Aprovado</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+    <script>
+        document.getElementById('requestEquipmentBtn').addEventListener('click', () => {
+            alert('Funcionalidade: Solicitar novo equipamento');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logs do Sistema | Admin</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    <h2>Corp<span>System</span></h2>
+                </div>
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <h4 id="adminName">Administrador</h4>
+                        <p>Admin Master</p>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="admin-dashboard.html" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="admin-usuarios.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Usuários</span>
+                    <span class="badge">48</span>
+                </a>
+                <a href="admin-projetos.html" class="nav-link">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>Projetos</span>
+                </a>
+                <a href="admin-tarefas.html" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Tarefas</span>
+                </a>
+                <a href="admin-documentos.html" class="nav-link">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Documentos</span>
+                </a>
+                <a href="admin-relatorios.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Relatórios</span>
+                </a>
+                <a href="admin-financeiro.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Financeiro</span>
+                </a>
+                <a href="admin-configuracoes.html" class="nav-link">
+                    <i class="fas fa-cog"></i>
+                    <span>Configurações</span>
+                </a>
+                <a href="admin-logs.html" class="nav-link active">
+                    <i class="fas fa-history"></i>
+                    <span>Logs</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <button class="logout-btn" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Sair</span>
+                </button>
+            </div>
+        </aside>
+        
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1>Logs do Sistema</h1>
+                </div>
+                <div class="top-bar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchLogs" placeholder="Pesquisar logs...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="date-time" id="currentDateTime"></div>
+                </div>
+            </header>
+            
+            <div class="content-area">
+                <div class="stats-cards" style="margin-bottom: 20px;">
+                    <div class="stat-card">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="stat-info">
+                            <h3>Info</h3>
+                            <p class="stat-number">1,234</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="stat-info">
+                            <h3>Alertas</h3>
+                            <p class="stat-number">23</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-bug"></i>
+                        <div class="stat-info">
+                            <h3>Erros</h3>
+                            <p class="stat-number">8</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="users-filters" style="margin-bottom: 20px;">
+                    <select id="logType">
+                        <option value="all">Todos os tipos</option>
+                        <option value="info">Info</option>
+                        <option value="warning">Alerta</option>
+                        <option value="error">Erro</option>
+                    </select>
+                    <select id="logDate">
+                        <option value="today">Hoje</option>
+                        <option value="yesterday">Ontem</option>
+                        <option value="week">Última semana</option>
+                        <option value="month">Último mês</option>
+                    </select>
+                </div>
+
+                <div class="logs-container">
+                    <div class="log-item">
+                        <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                        <div>
+                            <strong>Login do administrador</strong>
+                            <p>Usuário: admin@empresa.com - IP: 192.168.1.100</p>
+                            <small>26/11/2024 09:30:15</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                        <div>
+                            <strong>Novo usuário cadastrado</strong>
+                            <p>Usuário: fernanda@empresa.com - Cadastrado por admin</p>
+                            <small>26/11/2024 08:45:22</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-exclamation-triangle" style="color: #f39c12;"></i>
+                        <div>
+                            <strong>Tentativa de login inválida</strong>
+                            <p>Email: teste@empresa.com - IP: 192.168.1.150</p>
+                            <small>25/11/2024 18:20:05</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                        <div>
+                            <strong>Projeto criado</strong>
+                            <p>Projeto: Sistema Cloud - Criado por admin@empresa.com</p>
+                            <small>25/11/2024 14:15:30</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-bug" style="color: #e74c3c;"></i>
+                        <div>
+                            <strong>Erro no módulo de relatórios</strong>
+                            <p>Erro: Falha na conexão com banco de dados - Resolvido</p>
+                            <small>24/11/2024 10:00:00</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-exclamation-triangle" style="color: #f39c12;"></i>
+                        <div>
+                            <strong>Alerta de segurança</strong>
+                            <p>Múltiplas tentativas de acesso - IP bloqueado: 10.0.0.45</p>
+                            <small>24/11/2024 03:22:18</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                        <div>
+                            <strong>Backup realizado com sucesso</strong>
+                            <p>Tamanho: 2.4GB - Duração: 15 minutos</p>
+                            <small>24/11/2024 02:00:00</small>
+                        </div>
+                    </div>
+                    <div class="log-item">
+                        <i class="fas fa-info-circle" style="color: #3498db;"></i>
+                        <div>
+                            <strong>Configurações atualizadas</strong>
+                            <p>Campos alterados: Email de suporte, Timeout de sessão</p>
+                            <small>23/11/2024 16:45:33</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="dashboard.js"></script>
+    <script>
+        document.getElementById('logType').addEventListener('change', (e) => {
+            alert(`Filtrar por tipo: ${e.target.value}`);
+        });
+        
+        document.getElementById('logDate').addEventListener('change', (e) => {
+            alert(`Filtrar por data: ${e.target.value}`);
+        });
+        
+        document.getElementById('searchLogs').addEventListener('input', (e) => {
+            console.log('Buscando logs:', e.target.value);
+        });
+    </script>
+</body>
+</html>
